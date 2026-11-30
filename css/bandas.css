@@ -1,0 +1,36 @@
+/* ===== Banda de portal (enlace a subsitio) y banda de campaña (admisión / becas) ===== */
+.banda-portal{ position:relative; display:flex; align-items:center; justify-content:space-between; min-height:230px; margin-top:24px; overflow:hidden; color:#fff; text-decoration:none; background:var(--navy-deep); }
+.banda-portal__img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 40%; transition:transform .8s ease; }
+.banda-portal::before{ content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(90deg,rgba(29,37,84,.95),rgba(29,37,84,.78) 50%,rgba(29,37,84,.35)); }
+.banda-portal:hover .banda-portal__img{ transform:scale(1.05); }
+.banda-portal__txt{ position:relative; z-index:2; display:block; flex:1; margin:0; max-width:none; padding-block:34px; padding-inline:max(24px,calc((100vw - 1240px)/2 + 24px)) 24px; }
+.banda-portal__txt .eyebrow{ display:block; color:var(--gold); }
+.banda-portal__title{ display:block; font-family:var(--font-title); font-weight:700; text-transform:uppercase; font-size:clamp(2rem,4.4vw,3.6rem); line-height:1.05; margin:8px 0 10px; }
+.banda-portal__sub{ display:block; max-width:520px; color:#e6e9f5; }
+.banda-portal__go{ position:relative; z-index:2; display:flex; align-items:center; gap:14px; margin-right:clamp(20px,5vw,72px); padding:14px 22px; background:var(--gold); color:var(--navy); font-family:var(--font-title); font-weight:700; text-transform:uppercase; letter-spacing:.04em; white-space:nowrap; transition:background .2s, gap .2s; }
+.banda-portal__go svg{ width:40px; height:24px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+.banda-portal:hover .banda-portal__go,.banda-portal:focus-visible .banda-portal__go{ background:#fff; gap:22px; }
+.banda-portal:focus-visible{ outline-offset:-6px; }
+
+.banda-campana{ display:grid; grid-template-columns:1.35fr 1fr; margin-top:24px; }
+.banda-campana__msg{ background:var(--guinda); color:#fff; padding:clamp(30px,4.5vw,60px) clamp(24px,5vw,72px); }
+.banda-campana__msg .eyebrow{ color:var(--gold-soft); }
+.banda-campana__msg h2{ font-size:clamp(1.6rem,2.8vw,2.5rem); text-transform:uppercase; margin:10px 0 14px; max-width:620px; }
+.banda-campana__msg p{ margin:0 0 24px; max-width:560px; color:#f6e6ea; font-size:1.05rem; }
+.banda-campana__cta{ display:flex; flex-wrap:wrap; gap:14px; }
+.btn--line-w{ border-color:#fff; color:#fff; }
+.btn--line-w:hover{ background:#fff; color:var(--guinda); }
+.banda-campana__time{ background:var(--gold); color:var(--navy); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; padding:30px 24px; text-align:center; }
+.banda-campana__lbl{ font-family:var(--font-title); font-weight:700; text-transform:uppercase; letter-spacing:.06em; font-size:1.05rem; }
+.contador{ display:flex; gap:4px; }
+.contador__u{ min-width:92px; text-align:center; background:var(--navy); color:#fff; padding:16px 8px; }
+.contador__n{ display:block; font-family:var(--font-title); font-weight:700; font-size:2.6rem; line-height:1; font-variant-numeric:tabular-nums; }
+.contador__l{ display:block; margin-top:6px; font-size:.72rem; letter-spacing:.14em; font-weight:700; color:var(--gold-soft); }
+.nota-fecha{ font-size:.8rem; }
+@media (max-width:900px){
+  .banda-campana{ grid-template-columns:1fr; }
+  .banda-portal{ flex-direction:column; align-items:flex-start; justify-content:center; }
+  .banda-portal__go{ margin:0 24px 30px; position:relative; }
+  .banda-portal__txt{ padding-bottom:18px; }
+  .contador{ width:100%; max-width:380px; } .contador__u{ min-width:0; flex:1; } .contador__n{ font-size:2rem; }
+}

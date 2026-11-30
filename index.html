@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Universidad Nacional de San Agustín de Arequipa — Portada</title>
+  <meta name="description" content="Propuesta de portada del sitio web institucional de la Universidad Nacional de San Agustín de Arequipa (UNSA).">
+  <meta name="theme-color" content="#1D2554">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Un CSS por sección -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/accesos.css">
+  <link rel="stylesheet" href="css/noticias.css">
+  <link rel="stylesheet" href="css/bandas.css">
+  <link rel="stylesheet" href="css/sobre.css">
+  <link rel="stylesheet" href="css/cuerpo.css">
+  <link rel="stylesheet" href="css/extra.css">
+  <link rel="stylesheet" href="css/footer.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido" data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
+
+  <!-- ========== 1. HEADER (fijo, 150 px, transparente sobre el hero) ========== -->
+  <header class="site-header" data-header role="banner">
+    <div class="site-header__inner">
+      <a class="brand" href="#inicio" aria-label="Universidad Nacional de San Agustín de Arequipa, inicio">
+        <img src="img/logo-unsa.png" alt="Escudo y logotipo de la Universidad Nacional de San Agustín de Arequipa" width="894" height="300">
+      </a>
+      <div class="tools">
+        <button class="tool-btn" type="button" data-search-toggle aria-expanded="false" aria-controls="panel-buscar" aria-label="Buscar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        </button>
+        <button class="tool-btn tool-btn--menu" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-principal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+          <span data-es="Menú" data-en="Menu">Menú</span>
+        </button>
+        <div class="lang" role="group" aria-label="Idioma / Language">
+          <button type="button" data-lang="es" aria-pressed="true" lang="es">ES</button>
+          <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+        <div class="search-panel" id="panel-buscar" data-search-panel>
+          <form role="search" data-search-form>
+            <label class="sr-only" for="q" data-es="Buscar en el sitio de la UNSA" data-en="Search UNSA site">Buscar en el sitio de la UNSA</label>
+            <input id="q" name="q" type="search" placeholder="¿Qué estás buscando?" autocomplete="off" required>
+            <button class="go" type="submit" data-es="Buscar" data-en="Search">Buscar</button>
+          </form>
+          <small data-es="Busca en unsa.edu.pe (se abre en una pestaña nueva)." data-en="Searches unsa.edu.pe (opens in a new tab).">Busca en unsa.edu.pe (se abre en una pestaña nueva).</small>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========== 3. MENÚ PRINCIPAL (panel que se abre con MENÚ) ========== -->
+  <div class="menu-overlay" id="menu-principal" data-menu role="dialog" aria-modal="true" aria-label="Menú principal">
+    <div class="menu-overlay__top">
+      <a class="brand" href="#inicio" data-menu-close aria-label="Cerrar menú e ir al inicio"><img src="img/logo-unsa.png" alt="Logotipo de la UNSA" width="894" height="300"></a>
+      <button class="menu-close" type="button" data-menu-close>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+        <span data-es="Cerrar" data-en="Close">Cerrar</span>
+      </button>
+    </div>
+    <ul class="menu" data-menu-list>
+          <li class="menu__item"><button class="menu__btn" type="button" aria-expanded="false"><span data-es="Sobre la UNSA" data-en="About UNSA">Sobre la UNSA</span></button>
+            <ul class="menu__sub"><li><a href="#sobre-la-unsa" data-es="Historia" data-en="History">Historia</a></li><li><a href="#sobre-la-unsa" data-es="Misión y visión" data-en="Mission and vision">Misión y visión</a></li><li><a href="#sobre-la-unsa" data-es="Autoridades" data-en="Authorities">Autoridades</a></li><li><a href="#sobre-la-unsa" data-es="Himno y símbolos" data-en="Anthem and symbols">Himno y símbolos</a></li></ul></li>
+          <li class="menu__item"><button class="menu__btn" type="button" aria-expanded="false"><span data-es="Académico" data-en="Academics">Académico</span></button>
+            <ul class="menu__sub"><li><a href="#academico" data-es="Facultades" data-en="Faculties">Facultades</a></li><li><a href="#academico" data-es="Carreras profesionales" data-en="Undergraduate programs">Carreras profesionales</a></li><li><a href="#academico" data-es="Posgrado" data-en="Graduate school">Posgrado</a></li><li><a href="#academico" data-es="Calendario académico" data-en="Academic calendar">Calendario académico</a></li></ul></li>
+          <li class="menu__item"><button class="menu__btn" type="button" aria-expanded="false"><span data-es="Investigación" data-en="Research">Investigación</span></button>
+            <ul class="menu__sub"><li><a href="#cuerpo-investigacion" data-es="Institutos y centros" data-en="Institutes and centers">Institutos y centros</a></li><li><a href="#cuerpo-investigacion" data-es="Revistas científicas" data-en="Scientific journals">Revistas científicas</a></li><li><a href="#cuerpo-investigacion" data-es="Repositorio institucional" data-en="Institutional repository">Repositorio institucional</a></li></ul></li>
+          <li class="menu__item"><button class="menu__btn" type="button" aria-expanded="false"><span data-es="Vida universitaria" data-en="University life">Vida universitaria</span></button>
+            <ul class="menu__sub"><li><a href="#vida-universitaria" data-es="Bienestar universitario" data-en="Student welfare">Bienestar universitario</a></li><li><a href="#vida-universitaria" data-es="Deporte y cultura" data-en="Sports and culture">Deporte y cultura</a></li><li><a href="#academico" data-es="Educación inclusiva" data-en="Inclusive education">Educación inclusiva</a></li></ul></li>
+          <li class="menu__item"><button class="menu__btn" type="button" aria-expanded="false"><span data-es="Comunicación" data-en="Communication">Comunicación</span></button>
+            <ul class="menu__sub"><li><a href="#noticias" data-es="Noticias" data-en="News">Noticias</a></li><li><a href="#comunicacion" data-es="Comunicados" data-en="Announcements">Comunicados</a></li><li><a href="#comunicacion" data-es="Agenda y eventos" data-en="Events">Agenda y eventos</a></li></ul></li>
+          <li class="menu__item"><button class="menu__btn" type="button" aria-expanded="false"><span data-es="Internacional" data-en="International">Internacional</span></button>
+            <ul class="menu__sub"><li><a href="#internacional" data-es="Convenios" data-en="Agreements">Convenios</a></li><li><a href="#internacional" data-es="Movilidad estudiantil" data-en="Student mobility">Movilidad estudiantil</a></li><li><a href="#internacional" data-es="Bases de datos suscritas" data-en="Subscribed databases">Bases de datos suscritas</a></li></ul></li>
+          <li class="menu__item"><button class="menu__btn" type="button" aria-expanded="false"><span data-es="Transparencia y trámites" data-en="Transparency and procedures">Transparencia y trámites</span></button>
+            <ul class="menu__sub"><li><a href="#transparencia" data-es="Transparencia" data-en="Transparency">Transparencia</a></li><li><a href="#transparencia" data-es="Trámites en línea" data-en="Online procedures">Trámites en línea</a></li><li><a href="#transparencia" data-es="Libro de reclamaciones" data-en="Complaints book">Libro de reclamaciones</a></li></ul></li>
+          <li class="menu__item"><button class="menu__btn" type="button" aria-expanded="false"><span data-es="Contacto" data-en="Contact">Contacto</span></button>
+            <ul class="menu__sub"><li><a href="#contacto" data-es="Directorio" data-en="Directory">Directorio</a></li><li><a href="#contacto" data-es="Mesa de partes virtual" data-en="Virtual front desk">Mesa de partes virtual</a></li><li><a href="#contacto" data-es="Ubicación" data-en="Location">Ubicación</a></li></ul></li>
+        </ul>
+  </div>
+
+  <main id="contenido">
+    <h1 class="sr-only" data-es="Universidad Nacional de San Agustín de Arequipa" data-en="National University of Saint Augustine of Arequipa">Universidad Nacional de San Agustín de Arequipa</h1>
+    <!-- ========== 2. HERO (imágenes intercaladas) ========== -->
+    <section class="hero is-playing" id="inicio" data-hero aria-roledescription="carrusel" aria-label="Imágenes destacadas de la UNSA">
+      <div class="hero__viewport" data-hero-viewport>
+        <figure class="hero__slide" data-pos="50% 40%" aria-roledescription="diapositiva">
+          <img class="hero__img" src="img/banner-1.jpg" alt="Panorama institucional de la UNSA" fetchpriority="high">
+          <div class="hero__fallback"><img src="img/logo-unsa.png" alt="" width="894" height="300"></div>
+          <figcaption class="hero__caption"><div class="wrap"><div class="box">
+            <span class="bar" aria-hidden="true"></span>
+            <h2><span data-es="Conocimiento que transforma" data-en="Knowledge that transforms">Conocimiento que transforma</span><span data-es="Desde 1828" data-en="Since 1828">Desde 1828</span></h2>
+          </div></div></figcaption>
+        </figure>
+        <figure class="hero__slide" data-pos="50% 55%" aria-roledescription="diapositiva">
+          <img class="hero__img" src="img/banner-2.jpg" alt="Edificio de vidrio de la UNSA con el letrero UNSA y plantones en el césped" loading="lazy">
+          <figcaption class="hero__caption"><div class="wrap"><div class="box">
+            <span class="bar" aria-hidden="true"></span>
+            <h2><span data-es="Un campus que crece" data-en="A campus that grows">Un campus que crece</span><span data-es="con su comunidad" data-en="with its community">con su comunidad</span></h2>
+          </div></div></figcaption>
+        </figure>
+        <figure class="hero__slide" data-pos="50% 45%" aria-roledescription="diapositiva">
+          <img class="hero__img" src="img/banner-3.jpg" alt="Biblioteca César Guardia Mayorga con su jardín" loading="lazy">
+          <figcaption class="hero__caption"><div class="wrap"><div class="box">
+            <span class="bar" aria-hidden="true"></span>
+            <h2><span data-es="Biblioteca" data-en="Library">Biblioteca</span><span data-es="César Guardia Mayorga" data-en="César Guardia Mayorga">César Guardia Mayorga</span></h2>
+          </div></div></figcaption>
+        </figure>
+        <figure class="hero__slide" data-pos="50% 60%" aria-roledescription="diapositiva">
+          <img class="hero__img" src="img/banner-4.jpg" alt="Jardín de la UNSA con una palmera y un cartel que invita a respetar las plantas" loading="lazy">
+          <figcaption class="hero__caption"><div class="wrap"><div class="box">
+            <span class="bar" aria-hidden="true"></span>
+            <h2><span data-es="Un campus verde" data-en="A green campus">Un campus verde</span><span data-es="que cuidamos entre todos" data-en="we all look after">que cuidamos entre todos</span></h2>
+          </div></div></figcaption>
+        </figure>
+      </div>
+      <button class="hero__arrow hero__arrow--prev" type="button" data-hero-prev aria-label="Imagen anterior"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M18 3L4 20l14 17"/></svg></button>
+      <button class="hero__arrow hero__arrow--next" type="button" data-hero-next aria-label="Imagen siguiente"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M6 3l14 17L6 37"/></svg></button>
+      <div class="hero__controls" role="group" aria-label="Controles del carrusel">
+        <button class="hero__btn" type="button" data-hero-pause aria-label="Pausar carrusel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+        <div class="hero__dots" data-hero-dots></div>
+      </div>
+      <div class="hero__progress" data-hero-progress aria-hidden="true"></div>
+      <p class="sr-only" aria-live="polite" data-hero-status></p>
+    </section>
+
+    <!-- ========== 4. MOSAICO DE ACCESOS ========== -->
+    <section class="mosaico" id="accesos" aria-label="Accesos rápidos">
+      <div data-accesos></div>
+    </section>
+
+    <!-- ========== 5. NOTICIAS (carrusel) ========== -->
+    <section class="noticias" id="noticias" aria-labelledby="t-noticias">
+      <div class="wrap">
+        <div class="noticias__bar">
+          <h2 class="section-title" id="t-noticias" data-es="UNSA Noticias" data-en="UNSA News">UNSA Noticias</h2>
+          <div class="filtros" role="group" aria-label="Filtrar noticias" data-noticias-filtros></div>
+        </div>
+      </div>
+      <div class="noticias__viewport"><div class="noticias__track" data-noticias-track aria-live="polite"></div></div>
+      <div class="wrap">
+        <div class="noticias__nav">
+          <button class="nbtn" type="button" data-noticias-prev aria-label="Noticias anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div class="ndots" data-noticias-dots></div>
+          <button class="nbtn" type="button" data-noticias-next aria-label="Noticias siguientes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          <a class="btn btn--navy noticias__portal" href="#" data-es="Visitar el portal de noticias" data-en="Visit the news portal">Visitar el portal de noticias</a>
+        </div>
+        <p class="noticias__count" data-noticias-count></p>
+      </div>
+    </section>
+
+    <!-- ========== 6. BANDA DE PORTAL (enlace a subsitio) ========== -->
+    <a class="banda-portal" id="investigacion" href="#" data-banda-portal aria-labelledby="t-portal">
+      <img class="banda-portal__img" src="img/banner-3.jpg" alt="" loading="lazy">
+      <span class="banda-portal__txt wrap">
+        <span class="eyebrow" data-es="Portal de investigación" data-en="Research portal">Portal de investigación</span>
+        <span class="banda-portal__title" id="t-portal" data-es="Investigación UNSA" data-en="UNSA Research">Investigación UNSA</span>
+        <span class="banda-portal__sub" data-es="Repositorio institucional, revistas científicas y grupos de investigación." data-en="Institutional repository, scientific journals and research groups.">Repositorio institucional, revistas científicas y grupos de investigación.</span>
+      </span>
+      <span class="banda-portal__go" aria-hidden="true"><span data-es="Ingresar al portal" data-en="Enter the portal">Ingresar al portal</span><svg viewBox="0 0 40 24"><path d="M2 12h34M26 3l10 9-10 9"/></svg></span>
+    </a>
+
+    <!-- ========== 7. BANDA DE CAMPAÑA (admisión / becas) ========== -->
+    <section class="banda-campana" aria-labelledby="t-campana" data-banda-campana data-fecha="2027-02-15T08:00:00-05:00">
+      <div class="banda-campana__msg">
+        <span class="eyebrow" data-es="Admisión y becas" data-en="Admissions and scholarships">Admisión y becas</span>
+        <h2 id="t-campana" data-es="Inscripciones abiertas: Admisión y Becas UNSA 2027" data-en="Registration open: UNSA 2027 Admission and Scholarships">Inscripciones abiertas: Admisión y Becas UNSA 2027</h2>
+        <p data-es="Conoce el cronograma, las vacantes y los requisitos, y postula a las becas disponibles antes del cierre." data-en="Check the schedule, openings and requirements, and apply for available scholarships before the deadline.">Conoce el cronograma, las vacantes y los requisitos, y postula a las becas disponibles antes del cierre.</p>
+        <div class="banda-campana__cta">
+          <a class="btn btn--gold" href="#" data-es="Inscríbete a la admisión" data-en="Apply for admission">Inscríbete a la admisión</a>
+          <a class="btn btn--line-w" href="#" data-es="Postula a becas" data-en="Apply for scholarships">Postula a becas</a>
+        </div>
+      </div>
+      <div class="banda-campana__time">
+        <span class="banda-campana__lbl" data-es="Cierre de inscripciones en" data-en="Registration closes in">Cierre de inscripciones en</span>
+        <div class="contador" role="timer" aria-label="Cuenta regresiva" data-contador>
+          <div class="contador__u"><span class="contador__n" data-c="d">00</span><span class="contador__l" data-es="DÍAS" data-en="DAYS">DÍAS</span></div>
+          <div class="contador__u"><span class="contador__n" data-c="h">00</span><span class="contador__l" data-es="HORAS" data-en="HOURS">HORAS</span></div>
+          <div class="contador__u"><span class="contador__n" data-c="m">00</span><span class="contador__l" data-es="MIN" data-en="MIN">MIN</span></div>
+          <div class="contador__u"><span class="contador__n" data-c="s">00</span><span class="contador__l" data-es="SEG" data-en="SEC">SEG</span></div>
+        </div>
+        <span class="nota-fecha" data-es="Fecha referencial de demostración." data-en="Demo reference date.">Fecha referencial de demostración.</span>
+      </div>
+    </section>
+
+    <!-- ========== 8. SOBRE LA UNSA ========== -->
+    <section class="sobre" id="sobre-la-unsa" aria-labelledby="t-sobre" data-sobre>
+      <div class="sobre__intro">
+        <div class="sobre__lead">
+          <h2 id="t-sobre" data-es="Sobre la UNSA" data-en="About UNSA">Sobre la UNSA</h2>
+          <p data-es="Universidad pública con sede en Arequipa, fundada en 1828. Formamos profesionales, producimos conocimiento y servimos a la región y al país." data-en="A public university based in Arequipa, founded in 1828. We train professionals, produce knowledge and serve the region and the country.">Universidad pública con sede en Arequipa, fundada en 1828. Formamos profesionales, producimos conocimiento y servimos a la región y al país.</p>
+          <a class="btn btn--gold" href="#" data-es="Conoce la UNSA" data-en="Discover UNSA">Conoce la UNSA</a>
+        </div>
+        <div class="sobre__foto"><img src="img/banner-2.jpg" alt="Edificio de vidrio de la UNSA con el letrero UNSA" loading="lazy"></div>
+      </div>
+      <div class="sobre__tiles" data-sobre-tiles></div>
+    </section>
+  <!-- ========== BLOQUE 2: CUERPO (paneles de color sobre marca de agua del estadio) ========== -->
+    <section class="cuerpo" id="cuerpo" aria-labelledby="t-cuerpo">
+      <div class="cuerpo__grid">
+        <div class="cp cp--intro">
+          <h2 id="t-cuerpo" data-es="Explora la UNSA" data-en="Explore UNSA">Explora la UNSA</h2>
+          <p data-es="Académico, investigación, vida universitaria y comunicación: todo lo que necesita la comunidad universitaria, organizado en un solo lugar. Aspirantes, estudiantes, docentes, administrativos y egresados encuentran aquí su camino." data-en="Academics, research, university life and communication: everything the university community needs, organized in one place. Applicants, students, faculty, staff and alumni find their way here.">Académico, investigación, vida universitaria y comunicación: todo lo que necesita la comunidad universitaria, organizado en un solo lugar. Aspirantes, estudiantes, docentes, administrativos y egresados encuentran aquí su camino.</p>
+        </div>
+
+        <section class="cp cp--acad" id="academico" aria-labelledby="t-academico">
+          <h3 id="t-academico" data-es="Académico" data-en="Academics">Académico</h3>
+          <div class="cp__body" data-academico></div>
+        </section>
+
+        <section class="cp cp--inv" id="cuerpo-investigacion" aria-labelledby="t-inv">
+          <h3 id="t-inv" data-es="Investigación" data-en="Research">Investigación</h3>
+          <div class="cp__body"><ul class="cp__list" data-cuerpo-investigacion></ul></div>
+        </section>
+
+        <section class="cp cp--vida" id="vida-universitaria" aria-labelledby="t-vida">
+          <h3 id="t-vida" data-es="Vida universitaria" data-en="University life">Vida universitaria</h3>
+          <div class="cp__body"><ul class="cp__list" data-vida></ul></div>
+        </section>
+
+        <section class="cp cp--com" id="comunicacion" aria-labelledby="t-com">
+          <h3 id="t-com" data-es="Comunicación" data-en="Communication">Comunicación</h3>
+          <div class="cp__body"><ul class="cp__list" data-comunicacion></ul></div>
+        </section>
+
+        <section class="cp cp--cont" id="contacto" aria-labelledby="t-cont">
+          <h3 id="t-cont" data-es="Contáctanos" data-en="Contact us">Contáctanos</h3>
+          <div class="cp__body">
+            <form novalidate data-contacto>
+              <div class="fld"><label for="c-nombre"><span data-es="Nombre completo *" data-en="Full name *">Nombre completo *</span></label>
+                <input id="c-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="e-nombre"><span class="err" id="e-nombre" role="alert"></span></div>
+              <div class="fld"><label for="c-correo"><span data-es="Correo electrónico *" data-en="Email *">Correo electrónico *</span></label>
+                <input id="c-correo" name="correo" type="email" autocomplete="email" required aria-describedby="e-correo"><span class="err" id="e-correo" role="alert"></span></div>
+              <div class="fld"><label for="c-mensaje"><span data-es="Mensaje *" data-en="Message *">Mensaje *</span></label>
+                <textarea id="c-mensaje" name="mensaje" rows="3" required aria-describedby="e-mensaje"></textarea><span class="err" id="e-mensaje" role="alert"></span></div>
+              <button class="btn btn--gold" type="submit" data-es="Enviar mensaje" data-en="Send message">Enviar mensaje</button>
+              <p class="form-ok" role="status" data-form-ok hidden></p>
+            </form>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ========== SUBSECCIÓN APARTE: INTERNACIONAL Y BASES DE DATOS ========== -->
+    <section class="aparte" id="internacional" aria-labelledby="t-aparte">
+      <div class="aparte__head wrap">
+        <span class="eyebrow" data-es="Subsección aparte" data-en="Separate subsection">Subsección aparte</span>
+        <h2 id="t-aparte" data-es="Internacional y bases de datos" data-en="International and databases">Internacional y bases de datos</h2>
+      </div>
+      <div class="aparte__grid" data-aparte></div>
+    </section>
+
+    <!-- ========== BLOQUE 3: INFORMACIÓN EXTRA — TRANSPARENCIA Y TRÁMITES ========== -->
+    <section class="transp" id="transparencia" aria-labelledby="t-transp">
+      <div class="transp__lead">
+        <h2 id="t-transp" data-es="Transparencia y trámites" data-en="Transparency and procedures">Transparencia y trámites</h2>
+        <p data-es="Información pública, rendición de cuentas y gestión de trámites en un solo lugar." data-en="Public information, accountability and procedures in one place.">Información pública, rendición de cuentas y gestión de trámites en un solo lugar.</p>
+        <a class="btn btn--gold" href="#" data-es="Portal de transparencia" data-en="Transparency portal">Portal de transparencia</a>
+      </div>
+      <ul class="transp__list" data-transparencia></ul>
+    </section>
+  </main>
+
+  <!-- ========== PIE DE PÁGINA ========== -->
+  <footer class="pie" aria-label="Pie de página">
+    <div class="wrap pie__top">
+      <a class="pie__logo" href="#inicio" aria-label="Volver al inicio"><img src="img/logo-unsa.png" alt="Logotipo de la UNSA" width="894" height="300" loading="lazy"></a>
+      <nav class="pie__map" aria-labelledby="t-mapa">
+        <h2 id="t-mapa" data-es="Mapa del sitio" data-en="Site map">Mapa del sitio</h2>
+        <ul data-pie-mapa></ul>
+      </nav>
+    </div>
+    <div class="wrap pie__row">
+      <div class="pie__box">
+        <h2 data-es="Contacto y redes" data-en="Contact and social media">Contacto y redes</h2>
+        <p data-es="Dirección, teléfono y correo institucional (por definir)." data-en="Address, phone and institutional email (to be defined).">Dirección, teléfono y correo institucional (por definir).</p>
+        <ul class="pie__social" data-pie-redes></ul>
+      </div>
+      <div class="pie__box">
+        <h2 data-es="Accesibilidad" data-en="Accessibility">Accesibilidad</h2>
+        <div class="pie__a11y" role="group" aria-label="Herramientas de accesibilidad">
+          <button type="button" data-a11y="contraste" aria-pressed="false" data-es="Alto contraste" data-en="High contrast">Alto contraste</button>
+          <button type="button" data-a11y="mas" aria-label="Aumentar tamaño de texto">A+</button>
+          <button type="button" data-a11y="menos" aria-label="Reducir tamaño de texto">A−</button>
+          <button type="button" data-a11y="reset" data-es="Restablecer" data-en="Reset">Restablecer</button>
+        </div>
+        <a class="pie__link" href="#" data-es="Declaración de accesibilidad" data-en="Accessibility statement">Declaración de accesibilidad</a>
+      </div>
+      <div class="pie__box pie__credits">
+        <h2 data-es="Propuesto por:" data-en="Proposed by:">Propuesto por:</h2>
+        <ul>
+          <li>Alex Alvaro Aquepucho Sonco</li>
+          <li>Kate Roxana Estefanero Palma</li>
+          <li>Ruth Sofia Leon Reyes</li>
+          <li>Lady Rubi Mamani Choque</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pie__bar"><div class="wrap">
+      <span data-es="Propuesta académica de sitio web institucional · Informática Educativa · Universidad Nacional de San Agustín de Arequipa" data-en="Academic proposal for an institutional website · Educational Informatics · National University of Saint Augustine of Arequipa">Propuesta académica de sitio web institucional · Informática Educativa · Universidad Nacional de San Agustín de Arequipa</span>
+      <a href="#inicio" class="pie__up" data-es="Volver arriba ↑" data-en="Back to top ↑">Volver arriba ↑</a>
+    </div></div>
+  </footer>
+
+  <!-- Un JavaScript por sección -->
+  <script src="js/accesos.js"></script>
+  <script src="js/noticias.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/hero.js"></script>
+  <script src="js/bandas.js"></script>
+  <script src="js/sobre.js"></script>
+  <script src="js/academico.js"></script>
+  <script src="js/investigacion.js"></script>
+  <script src="js/vida.js"></script>
+  <script src="js/comunicacion.js"></script>
+  <script src="js/internacional.js"></script>
+  <script src="js/transparencia.js"></script>
+  <script src="js/pie.js"></script>
+  <script src="js/header.js"></script>
+</body>
+</html>
