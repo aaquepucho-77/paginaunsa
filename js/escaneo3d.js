@@ -3,11 +3,11 @@ import * as THREE from 'three';
 
 const html = document.documentElement;
 const canvas = document.querySelector('[data-escaneo]');
-const pctEl = document.querySelector('[data-pct]');
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const terminar = () => html.classList.remove('cargando');
+// el escaneo arranca cuando la intro termina (o de inmediato si no hay intro)
+const entrada = new Promise((r) => html.classList.contains('cargando') ? document.addEventListener('unsa:entrar', r, { once: true }) : r());
 
-try { await iniciar(); } catch (e) { html.classList.add('sin-3d'); terminar(); }
+try { await iniciar(); } catch (e) { html.classList.add('sin-3d'); }
 
 async function iniciar() {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -106,13 +106,14 @@ async function iniciar() {
 
   if (quieto) {                                   // sin animación: logo completo, un solo dibujo
     laser.visible = false; grupo.position.y = subir;
-    renderer.render(scene, cam); terminar();
+    renderer.render(scene, cam);
     addEventListener('resize', () => { grupo.position.y = subir; renderer.render(scene, cam); });
     return;
   }
 
   const DUR = 2.6, ARRIBA = 1.7, ABAJO = -1.9;
   const ease = (t) => 1 - Math.pow(1 - t, 3);
+  await entrada;
   const t0 = performance.now();
   let visible = true;
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvas);
@@ -121,12 +122,10 @@ async function iniciar() {
     if (!visible) return;
     const t = (now - t0) / 1000;
     uni.uTime.value = t;
-    if (t < DUR) {                                // fase de carga: el escaneo arma el logo
-      const k = ease(t / DUR);
-      uni.uScan.value = ARRIBA + (ABAJO - ARRIBA) * k;
-      pctEl.textContent = Math.round(k * 100) + '%';
+    if (t < DUR) {                                // al entrar, el escaneo arma el logo
+      uni.uScan.value = ARRIBA + (ABAJO - ARRIBA) * ease(t / DUR);
     } else {
-      if (!uni.uHecho.value) { uni.uHecho.value = 1; terminar(); }
+      uni.uHecho.value = 1;
       // luego, un barrido suave cada 7 s
       const ciclo = ((t - DUR) % 7) / 2.2;
       uni.uScan.value = ciclo < 1 ? ARRIBA + (ABAJO - ARRIBA) * ciclo : -9;
@@ -135,8 +134,13 @@ async function iniciar() {
     laser.position.y = uni.uScan.value;
     const fin = t > DUR ? Math.min(1, (t - DUR) / 1.2) : 0;
     grupo.position.y += (subir * ease(fin) - grupo.position.y) * 0.08;
-    grupo.rotation.y += ((Math.sin(t * 0.35) * 0.25 + mouse.x * 0.5) - grupo.rotation.y) * 0.05;
-    grupo.rotation.x += ((mouse.y * 0.25) - grupo.rotation.x) * 0.05;
+    // vueltas completas sin parar (arranca de frente mientras se escanea); el mouse lo inclina
+    const vuelta = t > DUR ? (t - DUR) * 0.5 * Math.min(1, (t - DUR) / 2) : 0;
+    grupo.rotation.y = vuelta + mouse.x * 0.4;
+    grupo.rotation.x += ((mouse.y * 0.3) - grupo.rotation.x) * 0.05;
+    // al bajar, el logo se aleja hacia el fondo
+    const s = Math.min(1, scrollY / innerHeight);
+    grupo.position.z = -s * 7;
     renderer.render(scene, cam);
   });
 }

@@ -103,6 +103,105 @@
     });
   }
 
+  var html = document.documentElement;
+  var anima = html.classList.contains('anima');
+
+  // ---------- Intro: moneda que gira, botón Entrar, crece y revela ----------
+  window.UNSA_INTRO = true;
+  var giro = document.querySelector('[data-moneda-giro]');
+  // canto de la moneda: discos apilados en profundidad
+  for (var k = -6; k <= 6; k++) {
+    var d = document.createElement('span');
+    d.className = 'moneda__capa' + (k === 6 ? ' moneda__frente' : k === -6 ? ' moneda__dorso' : '');
+    d.style.transform = 'translateZ(' + k * 1.5 + 'px)' + (k === -6 ? ' rotateY(180deg)' : '');
+    giro.appendChild(d);
+  }
+  function entrar(conSonido) {
+    if (conSonido) sonar();
+    html.classList.add('entrando');
+    setTimeout(function () {
+      html.classList.remove('cargando', 'entrando');
+      document.dispatchEvent(new Event('unsa:entrar'));
+    }, 1500);
+  }
+  if (html.classList.contains('cargando')) {
+    var listo = function () {
+      document.querySelector('[data-intro-estado]').textContent = 'Universidad Nacional de San Agustín de Arequipa';
+      var acc = document.querySelector('[data-intro-acciones]');
+      acc.hidden = false;
+      acc.querySelector('button').focus();
+    };
+    var minimo = new Promise(function (r) { setTimeout(r, 1800); });
+    var carga = new Promise(function (r) { if (document.readyState === 'complete') r(); else addEventListener('load', r); });
+    Promise.all([minimo, carga]).then(listo);
+    document.querySelectorAll('[data-entrar]').forEach(function (b) {
+      b.addEventListener('click', function () { entrar(b.dataset.entrar === 'sonido'); });
+    });
+  }
+
+  // Sonido sintetizado (sin archivos): soplo que sube + campana en acorde mayor
+  function sonar() {
+    try {
+      var A = new (window.AudioContext || window.webkitAudioContext)(), t = A.currentTime;
+      var master = A.createGain(); master.gain.value = 0.5; master.connect(A.destination);
+      var len = A.sampleRate * 1.4, buf = A.createBuffer(1, len, A.sampleRate), ch = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+      var ruido = A.createBufferSource(); ruido.buffer = buf;
+      var bp = A.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.2;
+      bp.frequency.setValueAtTime(200, t); bp.frequency.exponentialRampToValueAtTime(4000, t + 1.2);
+      var g = A.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.6, t + 1); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
+      ruido.connect(bp).connect(g).connect(master); ruido.start(t);
+      [261.6, 329.6, 392, 523.3, 784].forEach(function (f, j) {
+        var o = A.createOscillator(), og = A.createGain();
+        o.type = j < 3 ? 'triangle' : 'sine'; o.frequency.value = f;
+        og.gain.setValueAtTime(0.0001, t + 1.05); og.gain.exponentialRampToValueAtTime(0.22 / (j + 1), t + 1.12); og.gain.exponentialRampToValueAtTime(0.0001, t + 4);
+        o.connect(og).connect(master); o.start(t + 1.05); o.stop(t + 4.1);
+      });
+    } catch (e) { /* sin audio, la intro sigue igual */ }
+  }
+
+  // ---------- Efectos al hacer scroll ----------
+  if (anima) {
+    // revelado en 3D: el bloque o cada hijo (escalonado) entra al aparecer en pantalla
+    document.querySelectorAll('[data-revela-hijos]').forEach(function (p) {
+      Array.prototype.forEach.call(p.children, function (c, i) { c.setAttribute('data-revela', ''); c.style.setProperty('--d', (i % 8) * 70 + 'ms'); });
+    });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    document.querySelectorAll('[data-revela]').forEach(function (el) { io.observe(el); });
+  }
+
+  var barra = document.querySelector('[data-progreso]');
+  var heroTxt = document.querySelector('[data-hero-txt]');
+  var parallax = document.querySelectorAll('[data-parallax]');
+  var gal = document.querySelector('[data-galeria]'), pista = document.querySelector('[data-galeria-pista]');
+  var pendiente = false;
+  function cuadro() {
+    pendiente = false;
+    var y = scrollY, vh = innerHeight;
+    barra.style.transform = 'scaleX(' + y / Math.max(1, document.documentElement.scrollHeight - vh) + ')';
+    if (!anima) return;
+    if (y < vh) { heroTxt.style.transform = 'translateY(' + y * 0.35 + 'px)'; heroTxt.style.opacity = 1 - y / (vh * 0.8); }
+    parallax.forEach(function (img) {
+      var r = img.parentNode.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      img.style.transform = 'translateY(' + ((r.top + r.height / 2 - vh / 2) * -0.12) + 'px) scale(1.18)';
+    });
+    // galería: el avance vertical dentro de la sección mueve la pista de lado; cada foto gira según su posición
+    var g = gal.getBoundingClientRect(), recorrido = g.height - vh;
+    var k = Math.min(1, Math.max(0, -g.top / recorrido));
+    var dx = (pista.scrollWidth - innerWidth + 80) * k;
+    pista.style.transform = 'translateX(' + -dx + 'px)';
+    Array.prototype.forEach.call(pista.children, function (li) {
+      var c = li.getBoundingClientRect(), off = Math.max(-1, Math.min(1, (c.left + c.width / 2 - innerWidth / 2) / innerWidth));
+      li.style.transform = 'perspective(1200px) rotateY(' + off * -28 + 'deg) translateZ(' + (-Math.abs(off) * 160) + 'px)';
+    });
+  }
+  addEventListener('scroll', function () { if (!pendiente) { pendiente = true; requestAnimationFrame(cuadro); } }, { passive: true });
+  addEventListener('resize', cuadro);
+  cuadro();
+
   // Accesibilidad: alto contraste y tamaño de texto (se recuerda en el navegador)
   var KEY = 'unsa-a11y', st = { hc: false, size: 100 };
   try { st = JSON.parse(localStorage.getItem(KEY)) || st; } catch (e) {}

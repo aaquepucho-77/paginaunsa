@@ -11,10 +11,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Literata:opsz,wght@7..72,400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <script>
-    // La pantalla de carga solo se muestra si hay movimiento permitido; nunca bloquea más de 6 s.
+    // Intro y efectos solo si hay movimiento permitido. Si main.js no carga, la intro se quita a los 20 s.
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('cargando');
-      setTimeout(function () { document.documentElement.classList.remove('cargando'); }, 6000);
+      document.documentElement.classList.add('cargando', 'anima');
+      setTimeout(function () { if (!window.UNSA_INTRO) document.documentElement.classList.remove('cargando'); }, 20000);
     }
   </script>
   <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
@@ -22,11 +22,16 @@
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
 
-  <!-- Pantalla de carga: el contador avanza con el escaneo 3D del escudo -->
-  <div class="loader" aria-hidden="true">
-    <span class="loader__txt">Escaneando escudo</span>
-    <span class="loader__pct" data-pct>0%</span>
+  <!-- Intro: el escudo gira como moneda; al entrar crece, cubre la pantalla y revela la página -->
+  <div class="intro" data-intro>
+    <div class="moneda" data-moneda aria-hidden="true"><div class="moneda__giro" data-moneda-giro></div></div>
+    <p class="intro__estado" data-intro-estado role="status">Cargando…</p>
+    <div class="intro__acciones" data-intro-acciones hidden>
+      <button class="btn btn--oro" type="button" data-entrar="sonido">Entrar a la UNSA</button>
+      <button class="intro__mudo" type="button" data-entrar="mudo">Entrar sin sonido</button>
+    </div>
   </div>
+  <div class="progreso" data-progreso aria-hidden="true"></div>
 
   <header class="top" data-top>
     <a class="top__brand" href="#inicio" aria-label="UNSA, ir al inicio">
@@ -49,7 +54,7 @@
     <section class="hero" id="inicio" aria-labelledby="t-hero">
       <canvas class="hero__canvas" data-escaneo aria-hidden="true"></canvas>
       <img class="hero__fallback" src="img/logo-unsa.png" alt="" width="894" height="300">
-      <div class="hero__txt">
+      <div class="hero__txt" data-hero-txt>
         <p class="hero__lema" lang="la">Domus Sapientiae</p>
         <h1 id="t-hero">Casa de la sabiduría de Arequipa desde 1828</h1>
         <p class="hero__sub">Universidad pública con dieciocho facultades, escuela de posgrado e investigación al servicio del sur del Perú.</p>
@@ -74,11 +79,11 @@
 
     <!-- ADMISIÓN -->
     <section class="admision" id="admision" aria-labelledby="t-adm">
-      <div class="admision__head">
+      <div class="admision__head" data-revela>
         <h2 id="t-adm">¿Quieres estudiar en la UNSA?</h2>
         <p>Elige la ruta que corresponde a tu nivel. Cronogramas, vacantes y requisitos se publican en cada portal.</p>
       </div>
-      <ol class="rutas">
+      <ol class="rutas" data-revela-hijos>
         <li><a class="ruta" href="https://admision.unsa.edu.pe/" data-tilt><b>Pregrado</b><span>Examen de admisión, cronograma y vacantes por escuela.</span></a></li>
         <li><a class="ruta" href="https://admision.unsa.edu.pe/ceprunsa/" data-tilt><b>CEPRUNSA</b><span>Centro preuniversitario con ingreso directo.</span></a></li>
         <li><a class="ruta" href="http://posgrado.unsa.edu.pe/" data-tilt><b>Posgrado</b><span>Maestrías y doctorados en tres áreas.</span></a></li>
@@ -88,7 +93,7 @@
 
     <!-- FACULTADES -->
     <section class="facultades" id="facultades" aria-labelledby="t-fac">
-      <div class="sec-head">
+      <div class="sec-head" data-revela>
         <h2 id="t-fac">Dieciocho facultades</h2>
         <div class="filtro" role="group" aria-label="Filtrar por área" data-filtro>
           <button type="button" aria-pressed="true" data-area="todas">Todas</button>
@@ -97,35 +102,53 @@
           <button type="button" aria-pressed="false" data-area="soc">Sociales</button>
         </div>
       </div>
-      <ul class="fac-grid" data-facultades aria-live="polite"></ul>
+      <ul class="fac-grid" data-facultades data-revela-hijos aria-live="polite"></ul>
     </section>
 
     <!-- NOTICIAS -->
     <section class="noticias" id="noticias" aria-labelledby="t-not">
-      <div class="sec-head">
+      <div class="sec-head" data-revela>
         <h2 id="t-not">Noticias</h2>
         <a class="mas" href="https://www.unsa.edu.pe/">Todas las noticias en unsa.edu.pe</a>
       </div>
       <div class="noticias__grid">
-        <a class="nota nota--grande" href="https://www.unsa.edu.pe/unsa-alcanza-acreditacion-internacional-por-el-plazo-maximo/">
-          <img src="img/banner-2.jpg" alt="" loading="lazy">
+        <a class="nota nota--grande" href="https://www.unsa.edu.pe/unsa-alcanza-acreditacion-internacional-por-el-plazo-maximo/" data-revela>
+          <span class="nota__img"><img src="img/noticia-acreditacion.jpg" alt="El rector de la UNSA habla desde el podio junto a la bandera del Perú y el estandarte de la universidad" loading="lazy" data-parallax></span>
           <span class="nota__tag">Institucional</span>
           <h3>UNSA alcanza acreditación internacional por el plazo máximo</h3>
         </a>
-        <ul class="noticias__lista">
-          <li><a class="nota" href="https://www.unsa.edu.pe/revelan-por-primera-vez-el-perfil-microbiologico-de-la-leche-materna-en-arequipa/"><span class="nota__tag">Ciencia</span><h3>Revelan por primera vez el perfil microbiológico de la leche materna en Arequipa</h3></a></li>
-          <li><a class="nota" href="https://www.unsa.edu.pe/catorce-startups-unsa-ejecutan-s-884-mil-en-fondos-concursables-durante-2025/"><span class="nota__tag">Innovación</span><h3>Catorce startups UNSA ejecutan S/ 884 000 en fondos concursables durante 2025</h3></a></li>
-          <li><a class="nota" href="https://www.unsa.edu.pe/unsa-y-universidad-de-porto-fortalecen-cooperacion-cientifica/"><span class="nota__tag">Internacional</span><h3>UNSA y Universidad de Porto fortalecen cooperación científica</h3></a></li>
-          <li><a class="nota" href="https://www.unsa.edu.pe/unsa-impulsa-hackathon-verde/"><span class="nota__tag">Estudiantes</span><h3>UNSA impulsa Hackathon verde</h3></a></li>
-          <li><a class="nota" href="https://www.unsa.edu.pe/unsafolk-puso-en-escena-la-diversidad-cultural-del-pais/"><span class="nota__tag">Cultura</span><h3>UNSAFOLK puso en escena la diversidad cultural del país</h3></a></li>
+        <ul class="noticias__lista" data-revela-hijos>
+          <li><a class="nota nota--fila" href="https://www.unsa.edu.pe/revelan-por-primera-vez-el-perfil-microbiologico-de-la-leche-materna-en-arequipa/"><img src="img/noticia-leche-materna.jpg" alt="" loading="lazy"><span><span class="nota__tag">Ciencia</span><h3>Revelan por primera vez el perfil microbiológico de la leche materna en Arequipa</h3></span></a></li>
+          <li><a class="nota nota--fila" href="https://www.unsa.edu.pe/catorce-startups-unsa-ejecutan-s-884-mil-en-fondos-concursables-durante-2025/"><img src="img/noticia-jaku.jpg" alt="" loading="lazy"><span><span class="nota__tag">Innovación</span><h3>Catorce startups UNSA ejecutan S/ 884 000 en fondos concursables durante 2025</h3></span></a></li>
+          <li><a class="nota nota--fila" href="https://www.unsa.edu.pe/unsa-y-universidad-de-porto-fortalecen-cooperacion-cientifica/"><img src="img/noticia-porto.jpg" alt="" loading="lazy"><span><span class="nota__tag">Internacional</span><h3>UNSA y Universidad de Porto fortalecen cooperación científica</h3></span></a></li>
+          <li><a class="nota nota--fila" href="https://www.unsa.edu.pe/tecnologia-que-edifica-universitarios-disenan-el-futuro-de-la-construccion/"><img src="img/noticia-construccion.jpg" alt="" loading="lazy"><span><span class="nota__tag">Ingeniería</span><h3>Tecnología que edifica: universitarios diseñan el futuro de la construcción</h3></span></a></li>
+          <li><a class="nota nota--fila" href="https://www.unsa.edu.pe/unsafolk-puso-en-escena-la-diversidad-cultural-del-pais/"><img src="img/noticia-unsafolk.jpg" alt="" loading="lazy"><span><span class="nota__tag">Cultura</span><h3>UNSAFOLK puso en escena la diversidad cultural del país</h3></span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- GALERÍA: avanza de lado mientras se baja -->
+    <section class="galeria" aria-labelledby="t-gal" data-galeria>
+      <div class="galeria__fija">
+        <h2 id="t-gal">Vida en la UNSA</h2>
+        <ul class="galeria__pista" data-galeria-pista>
+          <li><figure><img src="img/noticia-unsafolk.jpg" alt="Elenco de danza UNSAFOLK con trajes típicos y estandartes de la UNSA" loading="lazy"><figcaption>UNSAFOLK, elenco de danza</figcaption></figure></li>
+          <li><figure><img src="img/vida-estudiantes.jpg" alt="Grupo de estudiantes con credenciales en un evento académico" loading="lazy"><figcaption>Encuentros estudiantiles</figcaption></figure></li>
+          <li><figure><img src="img/banner-2.jpg" alt="Edificio de vidrio de la UNSA con el letrero UNSA en el césped" loading="lazy"><figcaption>Campus de ingenierías</figcaption></figure></li>
+          <li><figure><img src="img/noticia-leche-materna.jpg" alt="Investigadora con mascarilla opera un equipo de laboratorio" loading="lazy"><figcaption>Investigación en laboratorio</figcaption></figure></li>
+          <li><figure><img src="img/vida-feria.jpg" alt="Equipo de la UNSA en un stand de vinculación con empresas" loading="lazy"><figcaption>Universidad y empresa</figcaption></figure></li>
+          <li><figure><img src="img/banner-3.jpg" alt="Biblioteca César Guardia Mayorga con su jardín" loading="lazy"><figcaption>Biblioteca César Guardia Mayorga</figcaption></figure></li>
+          <li><figure><img src="img/vida-auditorio.jpg" alt="Conferencia en un auditorio con paneles de madera" loading="lazy"><figcaption>Conferencias y foros</figcaption></figure></li>
+          <li><figure><img src="img/noticia-jaku.jpg" alt="Local de Jaku Emprende UNSA rodeado de jardines" loading="lazy"><figcaption>Jaku Emprende UNSA</figcaption></figure></li>
+          <li><figure><img src="img/banner-4.jpg" alt="Jardín de la UNSA con una palmera" loading="lazy"><figcaption>Un campus verde</figcaption></figure></li>
         </ul>
       </div>
     </section>
 
     <!-- INVESTIGACIÓN E INTERNACIONAL -->
     <section class="dos" id="investigacion" aria-label="Investigación e internacional">
-      <div class="panel panel--foto">
-        <img src="img/banner-3.jpg" alt="Biblioteca César Guardia Mayorga" loading="lazy">
+      <div class="panel panel--foto" data-revela>
+        <img src="img/vida-auditorio.jpg" alt="" loading="lazy" data-parallax>
         <div class="panel__in">
           <h2>Investigación</h2>
           <p>Repositorio, fondos concursables y semilleros para docentes y estudiantes.</p>
@@ -137,7 +160,7 @@
           </ul>
         </div>
       </div>
-      <div class="panel" id="internacional">
+      <div class="panel" id="internacional" data-revela>
         <h2>Movilidad internacional</h2>
         <p>Convocatorias abiertas para estudiar un semestre en otra universidad o recibir estudiantes visitantes.</p>
         <ul class="links">
@@ -151,8 +174,8 @@
 
     <!-- LA INSTITUCIÓN -->
     <section class="inst" id="institucion" aria-labelledby="t-inst">
-      <div class="inst__foto"><img src="img/estadio-unsa.jpg" alt="Estadio de la UNSA" loading="lazy"></div>
-      <div class="inst__txt">
+      <div class="inst__foto" data-revela><img src="img/estadio-unsa.jpg" alt="Vista aérea del estadio de la UNSA con el volcán Misti al fondo" loading="lazy" data-parallax></div>
+      <div class="inst__txt" data-revela>
         <h2 id="t-inst">La UNSA</h2>
         <p>Fundada el 11 de noviembre de 1828, es una de las universidades públicas más antiguas del Perú y la principal casa de estudios del sur del país.</p>
         <ul class="links links--cols">
@@ -172,8 +195,8 @@
 
     <!-- TRANSPARENCIA -->
     <section class="transp" id="transparencia" aria-labelledby="t-tr">
-      <h2 id="t-tr">Transparencia y trámites</h2>
-      <ul class="transp__lista">
+      <h2 id="t-tr" data-revela>Transparencia y trámites</h2>
+      <ul class="transp__lista" data-revela-hijos>
         <li><a href="http://transparencia.unsa.edu.pe">Transparencia informativa</a></li>
         <li><a href="https://www.unsa.edu.pe/formatos-digitales-para-tramites-universitarios/">Formatos para trámites</a></li>
         <li><a href="https://www.unsa.edu.pe/transparencia/docs/ESTATUTO-UNSA.pdf">Estatuto universitario</a></li>

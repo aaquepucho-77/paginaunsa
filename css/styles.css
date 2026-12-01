@@ -30,13 +30,37 @@ button { font: inherit; cursor: pointer; }
 .btn--linea { border-color: rgba(243, 242, 239, .45); color: var(--sillar); }
 .btn--linea:hover { border-color: var(--sillar); background: rgba(243, 242, 239, .08); }
 
-/* ---------- Carga ---------- */
-.loader { position: fixed; inset: 0; z-index: 50; display: grid; place-content: end center; padding-bottom: 14vh; text-align: center; color: var(--sillar); pointer-events: none; opacity: 0; transition: opacity .6s; }
-.loader__txt { font: 500 .95rem var(--display); letter-spacing: .04em; color: rgba(243, 242, 239, .6); }
-.loader__pct { font: 700 clamp(2.5rem, 6vw, 4rem) var(--display); font-stretch: 125%; color: var(--oro); font-variant-numeric: tabular-nums; }
-.cargando .loader { opacity: 1; }
+/* ---------- Intro ---------- */
+.intro { display: none; }
+.cargando .intro { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; align-content: center; gap: 36px; padding: 24px; text-align: center; color: var(--sillar); overflow: hidden;
+  background: radial-gradient(90% 70% at 50% 45%, #3A1520, var(--vino) 70%); }
 .cargando body { overflow: hidden; }
 .cargando .top, .cargando .hero__txt { opacity: 0; transform: translateY(24px); }
+.moneda { width: min(240px, 56vw); aspect-ratio: 1; perspective: 900px; }
+.moneda__giro { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: girar 2.4s linear infinite; }
+.moneda__capa { position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(90deg, #8A6A1F, var(--oro) 50%, #8A6A1F); }
+/* el escudo es el círculo izquierdo del logo (centro 124,150; radio 124 en 894x300) */
+.moneda__frente, .moneda__dorso { background: url(../img/logo-unsa.png) no-repeat 0 50% / 360.5% auto, var(--oro); box-shadow: inset 0 0 0 3px rgba(212, 164, 58, .9); }
+@keyframes girar { to { transform: rotateY(360deg); } }
+.intro__estado { margin: 0; min-height: 1.6em; font: 600 1rem var(--display); color: rgba(243, 242, 239, .7); }
+.intro__acciones { display: flex; flex-direction: column; align-items: center; gap: 12px; animation: aparecer .6s ease-out; }
+.intro__acciones[hidden] { display: none; }
+.intro__mudo { background: none; border: 0; color: rgba(243, 242, 239, .7); text-decoration: underline; text-underline-offset: 4px; font: 500 .95rem var(--display); padding: 6px; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(12px); } }
+/* al entrar: la moneda crece hasta tapar todo y el telón se desvanece */
+.entrando .intro { animation: telon 1.5s ease-in forwards; }
+.entrando .moneda { animation: crecer 1.3s cubic-bezier(.6, 0, .4, 1) forwards; }
+.entrando .moneda__giro { animation-duration: .7s; }
+.entrando .intro__estado, .entrando .intro__acciones { opacity: 0; transition: opacity .2s; }
+@keyframes crecer { 60% { transform: scale(1.4); } to { transform: scale(18); } }
+@keyframes telon { 0%, 70% { opacity: 1; } to { opacity: 0; } }
+
+/* Barra de progreso de lectura */
+.progreso { position: fixed; inset: 0 0 auto; height: 3px; z-index: 45; background: var(--oro); transform-origin: 0 50%; transform: scaleX(0); }
+
+/* Revelado 3D al hacer scroll */
+.anima [data-revela] { opacity: 0; transform: perspective(1000px) translateY(60px) rotateX(14deg); transition: opacity .8s var(--d, 0ms), transform .9s cubic-bezier(.2, .7, .2, 1) var(--d, 0ms); }
+.anima [data-revela].visto { opacity: 1; transform: none; }
 
 /* ---------- Cabecera ---------- */
 .top { position: fixed; inset: 0 0 auto; z-index: 40; display: flex; align-items: center; gap: 24px; padding: 14px var(--pad); color: var(--sillar); transition: background .3s, color .3s, opacity .8s .2s, transform .8s .2s; }
@@ -127,13 +151,31 @@ section h2 { font-size: clamp(2rem, 4.4vw, 3.6rem); font-weight: 800; color: var
 .nota h3 { font-size: 1.25rem; font-weight: 700; font-stretch: 100%; line-height: 1.25; margin-top: 6px; }
 .nota:hover h3 { text-decoration: underline; text-decoration-color: var(--oro); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .nota__tag { font: 600 .82rem var(--display); color: var(--guinda); }
-.nota--grande img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 18px; margin-bottom: 18px; }
+.nota__img { display: block; overflow: hidden; border-radius: 18px; margin-bottom: 18px; aspect-ratio: 16 / 10; }
+.nota__img img { width: 100%; height: 100%; object-fit: cover; }
+.nota--fila { display: grid; grid-template-columns: 120px 1fr; gap: 18px; align-items: center; }
+.nota--fila img { width: 120px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; transition: transform .3s; }
+.nota--fila:hover img { transform: scale(1.06) rotate(-1.5deg); }
 .nota--grande h3 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-stretch: 115%; line-height: 1.1; }
 .noticias__lista { list-style: none; margin: 0; padding: 0; }
 .noticias__lista li { border-top: 1px solid var(--piedra); }
 .noticias__lista li:last-child { border-bottom: 1px solid var(--piedra); }
-.noticias__lista .nota { padding: 18px 0; }
+.noticias__lista .nota { padding: 14px 0; }
 @media (max-width: 860px) { .noticias__grid { grid-template-columns: 1fr; } }
+
+/* Galería: con movimiento es una sección alta con la pista fija que avanza de lado; sin movimiento, desplazamiento normal */
+.galeria { background: var(--vino); color: var(--sillar); padding-inline: 0 !important; overflow: clip; }
+.galeria h2 { color: var(--sillar); padding-inline: var(--pad); margin-bottom: 36px; }
+.galeria__fija { max-width: none !important; }
+.galeria__pista { list-style: none; margin: 0; padding: 0 var(--pad); display: flex; gap: 22px; overflow-x: auto; }
+.galeria__pista li { flex: none; width: clamp(240px, 34vw, 520px); }
+@media (max-width: 600px) { .galeria__pista li { width: 72vw; } }
+.galeria figure { margin: 0; }
+.galeria img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; }
+.galeria figcaption { margin-top: 12px; font: 600 1rem var(--display); color: rgba(243, 242, 239, .75); }
+.anima .galeria { height: 320vh; padding-block: 0 !important; }
+.anima .galeria__fija { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+.anima .galeria__pista { overflow: visible; will-change: transform; }
 
 /* Investigación + internacional */
 .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: calc(var(--max) + 2 * var(--pad)); margin-inline: auto; }
@@ -143,6 +185,7 @@ section h2 { font-size: clamp(2rem, 4.4vw, 3.6rem); font-weight: 800; color: var
 .panel p { max-width: 42ch; color: rgba(243, 242, 239, .78); }
 .panel--foto { min-height: 520px; display: flex; align-items: flex-end; background: var(--vino); }
 .panel--foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .38; }
+.inst__foto { overflow: hidden; border-radius: 22px; }
 .panel__in { position: relative; }
 .links { list-style: none; margin: 24px 0 0; padding: 0; }
 .links a { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; font: 600 1.05rem var(--display); text-decoration: none; border-top: 1px solid rgba(243, 242, 239, .2); }
@@ -153,7 +196,7 @@ section h2 { font-size: clamp(2rem, 4.4vw, 3.6rem); font-weight: 800; color: var
 /* La institución */
 .inst { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px); align-items: center; max-width: calc(var(--max) + 2 * var(--pad)); margin-inline: auto; }
 .inst > * { max-width: none; margin: 0; }
-.inst__foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 22px; }
+.inst__foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 .inst__txt > p { font-size: 1.2rem; max-width: 40ch; }
 .links--cols { columns: 2; column-gap: 32px; }
 .links--cols li { break-inside: avoid; }
