@@ -117,32 +117,51 @@ section h2 { font-size: clamp(2rem, 4.4vw, 3.6rem); font-weight: 800; color: var
 .admision__head p { margin: 0; max-width: 44ch; color: rgba(243, 242, 239, .8); }
 .rutas { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .ruta { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 220px; height: 100%; padding: 24px; text-decoration: none; background: rgba(36, 13, 19, .35); border: 1px solid rgba(243, 242, 239, .18); border-radius: 18px; transition: transform .25s ease-out, background .2s; transform-style: preserve-3d; }
-.ruta:hover { background: var(--vino); }
+.ruta { overflow: hidden; isolation: isolate; min-height: 300px; }
+.ruta img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; transition: transform .6s, opacity .4s; opacity: .55; z-index: -2; }
+.ruta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(36, 13, 19, .15) 0%, rgba(36, 13, 19, .92) 75%); }
+.ruta:hover img { transform: scale(1.08); opacity: .8; }
 .ruta b { font: 700 1.5rem/1.1 var(--display); font-stretch: 115%; transform: translateZ(30px); }
 .ruta span { font-size: .95rem; color: rgba(243, 242, 239, .75); }
 .ruta::after { content: ""; position: absolute; top: 24px; right: 24px; width: 12px; height: 12px; border-top: 2px solid var(--oro); border-right: 2px solid var(--oro); transition: transform .2s; }
 .ruta:hover::after { transform: translate(3px, -3px); }
 @media (max-width: 960px) { .admision__head { grid-template-columns: 1fr; } .rutas { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 560px) { .rutas { grid-template-columns: 1fr; } .ruta { min-height: 0; } }
+@media (max-width: 560px) { .rutas { grid-template-columns: 1fr; } .ruta { min-height: 220px; } }
 
 /* Facultades */
 .filtro { display: flex; flex-wrap: wrap; gap: 8px; }
 .filtro button { padding: 9px 18px; border: 1.5px solid var(--piedra); background: transparent; color: var(--grafito); border-radius: 999px; font: 600 .95rem var(--display); }
 .filtro button[aria-pressed="true"] { background: var(--grafito); border-color: var(--grafito); color: var(--sillar); }
-.fac-grid { list-style: none; padding: 0; columns: 4 270px; column-gap: 14px; }
-.fac-grid .fac { break-inside: avoid; margin-bottom: 14px; }
-.fac { position: relative; padding: 24px 24px 26px; background: #fff; border-radius: 18px; border-top: 5px solid var(--c); transition: transform .25s ease-out, box-shadow .25s; transform-style: preserve-3d;
-  background-image: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--c) 9%, transparent), transparent 55%); }
-.fac:hover { box-shadow: 0 18px 40px -18px rgba(36, 13, 19, .35); }
+.fac-ayuda { margin: -20px 0 28px; color: var(--gris); }
+.fac-nube { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 16px 14px; }
+.fac { --c: var(--guinda); position: relative; background: #fff; border-radius: 28px; box-shadow: 0 10px 30px -16px rgba(36, 13, 19, .4), inset 0 0 0 1.5px color-mix(in srgb, var(--c) 22%, transparent);
+  transition: border-radius .35s, box-shadow .3s, flex-basis .35s; }
 .fac--ing { --c: #2F4A6B; } .fac--bio { --c: #2E6B4F; } .fac--soc { --c: var(--guinda); }
-.fac__area { font: 600 .8rem var(--display); color: var(--c); }
-.fac h3 { margin: 6px 0 14px; font-size: 1.35rem; font-weight: 700; font-stretch: 105%; line-height: 1.15; }
-.fac h3 a { text-decoration: none; }
-.fac h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.fac ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.fac li a { display: inline-block; padding: 5px 11px; font-size: .88rem; text-decoration: none; background: var(--sillar); border-radius: 999px; }
-.fac li a:hover { background: var(--c); color: #fff; }
-.fac__unica { margin: 0; font-size: .9rem; color: var(--gris); }
+/* flotan a destiempo; la animación vive en el botón para no pisar el revelado del <li> */
+.anima .fac__btn { animation: flotar 5s ease-in-out infinite; animation-delay: calc(var(--i) * -0.73s); }
+.anima .fac--abierta .fac__btn, .anima .fac:hover .fac__btn { animation-play-state: paused; }
+@keyframes flotar { 0%, 100% { transform: translateY(0) rotate(-.6deg); } 50% { transform: translateY(-9px) rotate(.6deg); } }
+.fac__btn { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; padding: 16px 52px 16px 22px; text-align: left; background: none; border: 0; border-radius: inherit; color: var(--grafito); position: relative; }
+.fac__btn::before { content: ""; position: absolute; left: 0; top: 18%; bottom: 18%; width: 4px; border-radius: 0 4px 4px 0; background: var(--c); }
+.fac__btn::after { content: "+"; position: absolute; right: 16px; top: 50%; width: 28px; height: 28px; margin-top: -14px; display: grid; place-items: center; border-radius: 50%; background: var(--c); color: #fff; font: 600 1.2rem/1 var(--display); transition: transform .3s; }
+.fac--abierta .fac__btn::after { transform: rotate(45deg); }
+.fac__btn:hover { background: color-mix(in srgb, var(--c) 6%, transparent); }
+.fac__nombre { font: 700 1.08rem/1.2 var(--display); font-stretch: 105%; }
+.fac__meta { font: 500 .82rem var(--display); color: var(--c); }
+.fac__panel { width: 0; min-width: 100%; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.2, .7, .2, 1); }
+.fac__panel > div { overflow: hidden; padding: 0 22px; }
+.fac--abierta { border-radius: 22px; flex-basis: min(100%, 560px); box-shadow: 0 24px 50px -20px rgba(36, 13, 19, .45), inset 0 0 0 2px var(--c); z-index: 2; }
+.fac--abierta .fac__panel { grid-template-rows: 1fr; }
+.fac--abierta .fac__panel > div { padding-bottom: 20px; }
+.fac__panel ul { list-style: none; margin: 4px 0 14px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.fac__panel li a { display: inline-block; padding: 7px 14px; font-size: .92rem; text-decoration: none; background: var(--sillar); border-radius: 999px; transition: background .2s, color .2s, transform .2s; }
+.fac__panel li a:hover { background: var(--c); color: #fff; transform: translateY(-2px); }
+.fac--abierta .fac__panel li { animation: brotar .4s backwards; }
+.fac--abierta .fac__panel li:nth-child(2) { animation-delay: .04s; } .fac--abierta .fac__panel li:nth-child(3) { animation-delay: .08s; }
+.fac--abierta .fac__panel li:nth-child(4) { animation-delay: .12s; } .fac--abierta .fac__panel li:nth-child(n+5) { animation-delay: .16s; }
+@keyframes brotar { from { opacity: 0; transform: translateY(8px) scale(.9); } }
+.fac__sitio { font: 600 .92rem var(--display); color: var(--c); text-underline-offset: 4px; }
+@media (max-width: 600px) { .fac { flex-basis: 100%; } }
 
 /* Noticias */
 .noticias { background: #fff; }

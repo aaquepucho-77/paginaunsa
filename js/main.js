@@ -71,14 +71,25 @@
   ];
   var AREA = { ing: 'Ingenierías', bio: 'Biomédicas', soc: 'Sociales' };
   var grid = document.querySelector('[data-facultades]');
-  grid.innerHTML = F.map(function (f) {
-    var carreras = f[3].length ? '<ul>' + f[3].map(function (c) {
+  // Cada facultad es una burbuja flotante; al tocarla se despliega con sus carreras
+  grid.innerHTML = F.map(function (f, i) {
+    var n = f[3].length || 1;
+    var carreras = (f[3].length ? f[3] : [[f[1], f[2]]]).map(function (c) {
       return '<li><a href="' + c[1] + '" target="_blank" rel="noopener">' + c[0] + '</a></li>';
-    }).join('') + '</ul>' : '<p class="fac__unica">Escuela profesional única</p>';
-    return '<li class="fac fac--' + f[0] + '" data-area="' + f[0] + '" data-tilt>' +
-      '<span class="fac__area">' + AREA[f[0]] + '</span>' +
-      '<h3><a href="' + f[2] + '" target="_blank" rel="noopener">' + f[1] + '</a></h3>' + carreras + '</li>';
+    }).join('');
+    return '<li class="fac fac--' + f[0] + '" data-area="' + f[0] + '" style="--i:' + i + '">' +
+      '<button class="fac__btn" type="button" aria-expanded="false" aria-controls="fac-' + i + '">' +
+        '<span class="fac__nombre">' + f[1] + '</span>' +
+        '<span class="fac__meta">' + AREA[f[0]] + ', ' + n + (n === 1 ? ' carrera' : ' carreras') + '</span></button>' +
+      '<div class="fac__panel" id="fac-' + i + '"><div><ul>' + carreras + '</ul>' +
+        '<a class="fac__sitio" href="' + f[2] + '" target="_blank" rel="noopener">Sitio de la facultad</a></div></div></li>';
   }).join('');
+  grid.addEventListener('click', function (e) {
+    var b = e.target.closest('.fac__btn'); if (!b) return;
+    var abrir = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', String(abrir));
+    b.parentNode.classList.toggle('fac--abierta', abrir);
+  });
 
   var filtro = document.querySelector('[data-filtro]');
   filtro.addEventListener('click', function (e) {
